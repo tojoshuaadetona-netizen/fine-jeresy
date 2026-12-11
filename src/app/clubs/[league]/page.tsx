@@ -1,6 +1,5 @@
 "use client";
 
-import { use } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -11,9 +10,9 @@ import { getLeagueById, getClubProducts } from "@/lib/products";
 export default function LeaguePage({
   params,
 }: {
-  params: Promise<{ league: string }>;
+  params: { league: string };
 }) {
-  const { league: leagueId } = use(params);
+  const leagueId  = params.league;
   const league = getLeagueById(leagueId);
   const products = getClubProducts({ league: leagueId });
 
