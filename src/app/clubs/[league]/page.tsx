@@ -1,6 +1,5 @@
 "use client";
-export const dynamic = 'force-dynamic';
-
+import {useParams} from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,15 +7,11 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import ProductCard from "@/components/ProductCard";
 import { getLeagueById, getClubProducts } from "@/lib/products";
 
-export default function LeaguePage({
-  params,
-}: {
-  params: { league: string };
-}) {
-  const leagueId  = params.league;
-  const league = getLeagueById(leagueId);
-  const products = getClubProducts({ league: leagueId });
-
+export default function LeaguePage() {
+const params = useParams();
+const leagueId = params.league as string;
+const league = getLeagueById(leagueId);
+const products = getClubProducts({ league: leagueId});
   if (!league) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-background">
